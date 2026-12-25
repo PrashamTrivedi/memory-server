@@ -1,4 +1,5 @@
 import type { Env, Memory, TemporaryMemory, TemporaryMemoryWithMetadata } from '../../types';
+import { AiSearchService } from './aiSearch';
 
 const TTL_14_DAYS = 14 * 24 * 60 * 60; // 1,209,600 seconds (Stage 1)
 const TTL_28_DAYS = 28 * 24 * 60 * 60; // 2,419,200 seconds (Stage 2)
@@ -145,7 +146,9 @@ export class TemporaryMemoryService {
     // Delete from KV
     await env.TEMP_MEMORIES_KV.delete(`${TEMP_MEMORY_PREFIX}${id}`);
 
-    return { ...memory, updated_at: now };
+    const promoted = { ...memory, updated_at: now };
+    await AiSearchService.indexMemory(env, promoted);
+    return promoted;
   }
 
   /**
