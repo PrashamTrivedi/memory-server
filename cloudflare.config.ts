@@ -8,7 +8,7 @@ import { bindings, defineConfig } from "cf/config";
 export default defineConfig({
 	worker: {
 		name: "memory-server",
-		compatibilityDate: "2026-04-16",
+		compatibilityDate: "2026-12-17",
 		compatibilityFlags: [
 			"nodejs_compat",
 		],
