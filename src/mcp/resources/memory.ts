@@ -1,5 +1,6 @@
 import type { Env } from '../../index';
 import { Memory } from '../../../types/index';
+import { AiSearchService } from '../../services/aiSearch';
 
 // Resource type definition
 interface Resource {
@@ -59,6 +60,7 @@ export async function handleMemoryResource(env: Env, uri: string): Promise<any> 
         
         memory.content = updatedContent;
         memory.updated_at = Math.floor(Date.now() / 1000);
+        await AiSearchService.indexMemory(env, memory);
       }
     }
 
