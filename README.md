@@ -797,7 +797,6 @@ mcp-apps/                 # MCP Apps (interactive UIs)
 
 ```bash
 npm run dev          # Start development server
-npm run build        # Build for production (dry-run deploy)
 npm run deploy       # Deploy to Cloudflare Workers
 npm run db:migrate   # Run database migrations
 npm run type-check   # TypeScript type checking

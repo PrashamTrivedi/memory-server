@@ -63,3 +63,6 @@ gha-creds-*.json
 .zshrc
 .idea
 .vscode
+
+# cf build output
+.cloudflare/
