@@ -12,6 +12,7 @@
     "deploy": "wrangler deploy",
     "build": "wrangler deploy --dry-run",
     "db:migrate": "wrangler d1 migrations apply memory-db",
+    "db:migrate:feedback": "wrangler d1 migrations apply mcp-feedback",
     "db:create-migration": "wrangler d1 migrations create memory-db",
     "ui:dev": "cd ui && npm run dev",
     "ui:build": "cd ui && npm run build",

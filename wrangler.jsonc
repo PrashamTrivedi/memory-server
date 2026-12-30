@@ -37,6 +37,12 @@
       "binding": "DB",
       "database_name": "memory-db",
       "database_id": "8331bbd8-20cb-40b3-a12f-52851bc08227"
+    },
+    {
+      "binding": "FEEDBACK_DB",
+      "database_name": "mcp-feedback",
+      "database_id": "c78bfa53-1bb4-4c84-8d7f-e8378be67138",
+      "migrations_dir": "migrations-feedback"
     }
   ],
   // KV namespaces

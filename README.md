@@ -296,7 +296,7 @@ https://your-worker-subdomain.your-subdomain.workers.dev/mcp
 
 ### Available MCP Tools
 
-The server exposes 14 memory management tools via MCP. All tools return responses in dual-format (Markdown + JSON) for optimal AI agent comprehension.
+The server exposes 14 memory management tools via MCP, plus `submit_feedback`. All tools return responses in dual-format (Markdown + JSON) for optimal AI agent comprehension.
 
 #### Core Memory Tools
 
@@ -451,6 +451,22 @@ Returns formatted search results with matching memories, search criteria summary
 ```
 
 *Sets a parent tag for the specified child tag. Pass `null` for parentTagId to make it a root tag. Prevents circular hierarchies.*
+
+#### Feedback
+
+**`submit_feedback`** - Report a problem with this server to its maintainer
+
+```json
+{
+  "tool": "find_memories",
+  "severity": "medium",
+  "task": "Find memories by a phrase",
+  "what_happened": "A quoted phrase returned no results, and the same words unquoted did.",
+  "suggested_fix": "Escape quotes before building the search query."
+}
+```
+
+*Agents call this when a tool fails, confuses them or is missing. Reports go to the `feedback_reports` table of a separate D1 database (`FEEDBACK_DB`), which several MCP servers can share. Create it with `wrangler d1 create mcp-feedback`, put its id in `wrangler.jsonc`, and run `npm run db:migrate:feedback -- --remote`.*
 
 ### MCP Resources
 

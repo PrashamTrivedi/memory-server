@@ -100,6 +100,8 @@ prompt for confirmation before an irreversible call.
 - Lifecycle: promote_memory, review_temporary_memories
 - Maintenance: update_url_content
 - Tag Management: list_tags, rename_tag, merge_tags, set_tag_parent
+- Feedback: submit_feedback (`tools/feedback.ts`). Writes to `FEEDBACK_DB`, a D1 shared by several MCP servers.
+  Its schema is in `migrations-feedback/`, and its fields and wording must match the other servers
 - Fallbacks (tools-only route): list_memory_resources, read_memory_resource,
   list_workflows, get_workflow
 

@@ -28,6 +28,10 @@ export default defineConfig({
 				name: "memory-db",
 				id: "8331bbd8-20cb-40b3-a12f-52851bc08227",
 			}),
+			FEEDBACK_DB: bindings.d1({
+				name: "mcp-feedback",
+				id: "c78bfa53-1bb4-4c84-8d7f-e8378be67138",
+			}),
 			CACHE_KV: bindings.kv({
 				id: "32ccd77eecf84aa08f3ded49aeb8ca69",
 			}),
