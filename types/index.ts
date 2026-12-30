@@ -161,6 +161,8 @@ export interface RateLimit {
 // Cloudflare Workers environment bindings
 export interface Env {
   DB: D1Database;
+  /** Agent feedback, shared by all MCP servers. Schema: migrations-feedback/ */
+  FEEDBACK_DB: D1Database;
   CACHE_KV: KVNamespace;
   TEMP_MEMORIES_KV: KVNamespace;
   BROWSER: Fetcher;

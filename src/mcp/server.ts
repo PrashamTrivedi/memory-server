@@ -39,6 +39,13 @@ import {
   handleSetTagParent,
 } from './tools/tags.js'
 
+import {
+  FEEDBACK_TOOL,
+  feedbackConfig,
+  feedbackShape,
+  saveFeedback,
+} from './tools/feedback.js'
+
 // Resource handlers
 import {
   handleMemoryResource,
@@ -83,6 +90,7 @@ export const MEMORY_TOOL_NAMES = [
   'rename_tag',
   'merge_tags',
   'set_tag_parent',
+  FEEDBACK_TOOL,
 ] as const
 
 /** Extra tools registered only when resources/prompts are not served natively. */
@@ -92,6 +100,9 @@ export const FALLBACK_TOOL_NAMES = [
   'list_workflows',
   'get_workflow',
 ] as const
+
+/** Reported to clients, and stored with every feedback report. */
+const VERSION = '1.0.0'
 
 /** Tool names exposed on each endpoint, for the health probe. */
 export function describeTools(): { full: string[]; toolsOnly: string[] } {
@@ -116,7 +127,7 @@ export function createMCPMemoryServer(
 ): McpServer {
   const server = new McpServer({
     name: 'memory-server-mcp',
-    version: '1.0.0',
+    version: VERSION,
     title: 'Developer Memory Server',
   })
 
@@ -348,6 +359,22 @@ export function createMCPMemoryServer(
       _meta: uiMeta('ui://tag-manager', profile),
     },
     async (args) => await handleSetTagParent(env, args)
+  )
+
+  // ---------------------------------------------------------------------------
+  // Feedback about this server
+  // ---------------------------------------------------------------------------
+
+  server.registerTool(
+    FEEDBACK_TOOL,
+    { ...feedbackConfig, inputSchema: z.object(feedbackShape) },
+    async (report) => {
+      const result = await saveFeedback(env.FEEDBACK_DB, { name: 'memory-server', version: VERSION }, report)
+      if (!result.saved) {
+        return { ...createDualFormatResponse(result.message, { success: false, error: result.message }), isError: true }
+      }
+      return createDualFormatResponse(result.message, { success: true, data: { id: result.id } })
+    }
   )
 
   // ---------------------------------------------------------------------------

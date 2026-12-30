@@ -65,7 +65,7 @@ describe('MCP protocol surface', () => {
       const { client } = await connect()
       const { tools } = await client.listTools()
 
-      expect(tools).toHaveLength(14)
+      expect(tools).toHaveLength(15)
       for (const tool of tools) {
         expect(tool.title, `${tool.name} should have a title`).toBeTruthy()
         expect(tool.annotations, `${tool.name} should have annotations`).toBeDefined()
@@ -168,7 +168,7 @@ describe('MCP protocol surface', () => {
 
       const { tools } = await client.listTools()
       // Every tool still present — only the UI metadata is dropped.
-      expect(tools).toHaveLength(14)
+      expect(tools).toHaveLength(15)
       for (const tool of tools) {
         expect((tool._meta as any)?.ui).toBeUndefined()
       }
@@ -199,8 +199,8 @@ describe('MCP protocol surface', () => {
       expect(names).toContain('list_workflows')
       expect(names).toContain('get_workflow')
 
-      // The 14 originals plus the four fallbacks.
-      expect(tools).toHaveLength(18)
+      // The 15 native tools plus the four fallbacks.
+      expect(tools).toHaveLength(19)
       expect(names.sort()).toEqual([...describeTools().toolsOnly].sort())
       await client.close()
     })
